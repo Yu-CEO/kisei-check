@@ -20,7 +20,7 @@
 
 ## テストの動かし方
 ```
-node --test tests/
+node --test tests/*.test.js
 ```
 （Node.js 24 以上。外部のライブラリは使いません）
 機密チェック：`python ci/confidential_check.py`

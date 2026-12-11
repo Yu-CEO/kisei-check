@@ -36,7 +36,7 @@ jobs:
       - name: テスト
         env:
           CONFIDENTIAL_WORDS: ${{ secrets.CONFIDENTIAL_WORDS }}
-        run: node --test tests/
+        run: node --test tests/*.test.js
 
       # 機密チェック：言葉のリストが空（Secrets の登録忘れ）なら失敗にする
       - name: 機密チェック
