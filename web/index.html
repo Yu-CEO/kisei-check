@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- 外への通信を止める：自分のファイル（'self'）以外は読まない・送らない -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'none'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="帰省のときに、親のスマホを約15分いっしょにチェックして、家族の合言葉カードを印刷できる無料のページです。">
+<title>帰省で15分 親のスマホ いっしょにチェック</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/print.css">
+</head>
+<body>
+
+<noscript>
+  <div class="noscript">
+    <p><b>このページは、ブラウザの JavaScript を使って動きます。</b></p>
+    <p>ブラウザの設定で JavaScript をオンにしてから、もう一度開いてください。</p>
+  </div>
+</noscript>
+
+<!-- 画面（はじめ・チェック・おわり）はここに js が作る -->
+<main class="app" id="app"></main>
+
+<!-- 印刷するときだけ出る紙（画面では見えない。中身は passphrase_card.js が作る） -->
+<div id="print-root" aria-hidden="true"></div>
+
+<script src="js/check_items.js"></script>
+<script src="js/ui_text.js"></script>
+<script src="js/dom_helper.js"></script>
+<script src="js/check_flow.js"></script>
+<script src="js/device_pick.js"></script>
+<script src="js/start_view.js"></script>
+<script src="js/check_view.js"></script>
+<script src="js/passphrase_card.js"></script>
+<script src="js/ending_view.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

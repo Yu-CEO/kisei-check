@@ -1,0 +1,40 @@
+/**
+ * print.css：合言葉カードを印刷するときの見た目（A4 たて1枚）。
+ * 画面では紙は隠しておき、印刷のときだけカードの紙を出す。ボタン・進み具合・ページの飾りは印刷しない。
+ * 寸法はミリ（mm）で書く。切り取る範囲は 182mm×55mm で、真ん中で山折りにすると 91mm×55mm（名刺の大きさ）。
+ */
+
+/* 画面では見えない */
+#print-root{display:none}
+
+@page{size:A4 portrait; margin:0}
+
+@media print{
+  body{background:#fff}
+  /* 紙以外はすべて隠す（ボタン・進み具合・説明・注意の箱を印刷しないため） */
+  body > *:not(#print-root){display:none !important}
+  #print-root{display:block !important}
+
+  /* 高さは A4（297mm）より 1mm 小さくする。ぴったりだと端数で2枚目に溢れて、白紙が1枚出ることがあるため */
+  #print-root .sheet{position:relative; width:210mm; height:296mm; background:#fff; color:#17142b}
+  #print-root .sheet, #print-root .sheet *{font-family:-apple-system,system-ui,"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic UI","Meiryo",sans-serif}
+  /* 紙の上に1行だけ、使い方（切って折る・手で書く） */
+  #print-root .sheet-guide{position:absolute; left:20mm; right:20mm; top:18mm; font-size:10pt; line-height:1.6; color:#4d4963}
+  /* 切り取る範囲：表と裏を横に並べる（91mm ずつ） */
+  #print-root .cutout{position:absolute; left:14mm; top:42mm; width:182mm; height:55mm; border:1pt dashed #4d4963; display:grid; grid-template-columns:1fr 1fr}
+  #print-root .cut-label{position:absolute; top:-6mm; left:0; font-size:8pt; color:#4d4963}
+  #print-root .fold{position:absolute; left:50%; top:0; bottom:0; border-left:1pt dotted #8a849f}
+  #print-root .fold-label{position:absolute; top:-6mm; left:-5mm; font-size:8pt; color:#4d4963; white-space:nowrap}
+  #print-root .face{padding:4mm 6mm; display:flex; flex-direction:column; gap:1.4mm}  /* 余白を詰めて、裏面の高さを 55mm の枠より 3mm 以上小さくする */
+  #print-root .face h3{margin:0; font-size:12pt; line-height:1.3}
+  #print-root .face h3::before{content:""; display:inline-block; width:1.6mm; height:4.5mm; background:#a83a06; margin-right:2mm; vertical-align:-.6mm; border-radius:.8mm}
+  /* 合言葉の欄：空の枠（手で書く） */
+  #print-root .word-line{flex:1; border:1pt solid #17142b; border-radius:2mm; min-height:15mm}
+  #print-root .face p{margin:0; font-size:9pt; line-height:1.5}
+  #print-root .face .strong{font-weight:700}
+  #print-root .tel b{font-size:11pt}
+  #print-root .face small{font-size:7pt; color:#4d4963; line-height:1.4}
+
+  /* 色（夕焼けの印・点線）を印刷でも出す */
+  *{-webkit-print-color-adjust:exact; print-color-adjust:exact}
+}
